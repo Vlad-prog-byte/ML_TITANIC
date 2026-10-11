@@ -1,3 +1,4 @@
 titanic/.venv
 titanic/titanic-advanced-feature-engineering-tutorial.ipynb
 titanic/data/*
+titanic/result.csv
