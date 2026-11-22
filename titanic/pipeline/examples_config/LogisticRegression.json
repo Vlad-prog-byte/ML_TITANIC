@@ -1,0 +1,35 @@
+{
+    "model": {
+        "name": "LogisticRegression",
+        "parameters": {}
+    },
+    "cv": {
+        "name": "StratifiedKFold",
+        "parameters": {
+            "n_splits": 5,
+            "random_state": 42,
+            "shuffle": true
+        }
+    },
+    "search": {
+        "name": "GridSearchCV",
+        "params_grid": [
+            {
+                "logisticregression__C": [90, 100, 120, 130, 150],
+                "logisticregression__l1_ratio": [0.1, 0.3, 0.4, 0.8],
+                "logisticregression__penalty": ["elasticnet"],
+                "logisticregression__solver": ["saga"]
+            },
+            {
+                "logisticregression__C": [0.01, 0.1, 10, 100],
+                "logisticregression__penalty": ["l2", "l1"],
+                "logisticregression__solver": ["liblinear"]
+            },
+            {
+                "logisticregression__C": [0.01, 0.1, 10, 100],
+                "logisticregression__penalty": [null],
+                "logisticregression__solver": ["lbfgs"]
+            }
+        ]
+    }
+}

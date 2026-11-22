@@ -1,0 +1,29 @@
+{
+    "model": {
+        "name": "dnn",
+        "parameters": {
+            "seed": 42,
+            "epochs": 20,
+            "hidden_layers": [
+                {"units": 50, "dropout": 0.5},
+                {"units": 50, "dropout": 0.5, "batch_norm": true}
+            ]
+        },
+        "optimizer": {
+            "name": "SGD",
+            "parameters": {
+                "lr": 0.08,
+                "momentum": 0.9,
+                "nesterov": true
+            }
+        }
+    },
+    "cv": {
+        "name": "StratifiedKFold",
+        "parameters": {
+            "n_splits": 5,
+            "random_state": 42,
+            "shuffle": true
+        }
+    }
+}

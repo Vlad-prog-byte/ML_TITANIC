@@ -1,0 +1,30 @@
+{
+    "model": {
+        "name": "XGBClassifier",
+        "parameters": {
+            "random_state": 42,
+            "tree_method": "hist",
+            "enable_categorical": true
+        }
+    },
+    "cv": {
+        "name": "StratifiedKFold",
+        "parameters": {
+            "n_splits": 5,
+            "random_state": 42,
+            "shuffle": true
+        }
+    },
+    "search": {
+        "name": "GridSearchCV",
+        "file_name": "XGBClassifier.csv",
+        "params_grid": [{
+            "xgbclassifier__n_estimators": [120, 130, 140],
+            "xgbclassifier__max_depth": [3, 4, 2],
+            "xgbclassifier__reg_lambda": [0.1, 0.2, 0.24],
+            "xgbclassifier__reg_alpha": [0.2,  0.25, 0.1],
+            "xgbclassifier__learning_rate": [0.1, 0.4],
+            "xgbclassifier__min_child_weight": [1, 2, 3]
+        }]
+    }
+}

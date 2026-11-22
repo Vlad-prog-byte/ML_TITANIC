@@ -1,0 +1,29 @@
+{
+    "model": {
+        "name": "LGBMClassifier",
+        "parameters": {
+            "random_state": 42
+        }
+    },
+    "cv": {
+        "name": "StratifiedKFold",
+        "parameters": {
+            "n_splits": 5,
+            "random_state": 42,
+            "shuffle": true
+        }
+    },
+    "search": {
+        "name": "GridSearchCV",
+        "file_name": "LGBMClassifier.csv",
+        "params_grid": [
+            {
+                "lgbmclassifier__learning_rate": [0.1],
+                "lgbmclassifier__max_depth": [8],
+                "lgbmclassifier__n_estimators": [120, 180, 200],
+                "lgbmclassifier__num_leaves": [2, 5, 7],
+                "lgbmclassifier__min_child_samples": [20, 25, 30]
+            }
+        ]
+    }
+}

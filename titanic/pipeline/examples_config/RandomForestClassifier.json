@@ -1,0 +1,32 @@
+{
+    "model": {
+        "name": "RandomForestClassifier",
+        "parameters": {
+            "random_state": 42
+        }
+    },
+    "cv": {
+        "name": "StratifiedKFold",
+        "parameters": {
+            "n_splits": 5,
+            "random_state": 42,
+            "shuffle": true
+        }
+    },
+    "search": {
+        "name": "RandomizedSearchCV",
+        "n_iter": 100,
+        "file_name": "RandomForestClassifier.csv",
+        "random_state": 42,
+         "param_distributions" :[
+             {
+                 "randomforestclassifier__n_estimators": [120, 150, 180],
+                 "randomforestclassifier__max_features": [8, 10, 14],
+                 "randomforestclassifier__criterion": ["gini", "entropy", "log_loss"],
+                 "randomforestclassifier__min_samples_leaf": [1, 2, 4],
+                 "randomforestclassifier__max_depth": [12, 14],
+                 "randomforestclassifier__max_leaf_nodes": [25, 32]
+             }
+         ]
+    }
+}
