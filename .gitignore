@@ -2,3 +2,9 @@ titanic/.venv
 titanic/titanic-advanced-feature-engineering-tutorial.ipynb
 titanic/data/*
 titanic/result.csv
+.vscode
+**/__pycache__
+**/data/*
+**/catboost_info
+**/.venv
+/titanic/pipeline/pipeline.log
